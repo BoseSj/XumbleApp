@@ -19,7 +19,10 @@ struct ContentView: View {
                 Label("Build Info", systemImage: "ellipsis")
             }
             
-            if [.dev, .qa].contains(where: { GlobalSettings.environment == $0 }) {
+            /// For Dev or QA Environment
+            if [.dev, .qa].contains(
+                where: { GlobalSettings.environment == $0 }
+            ) {
                 Tab  {
                     NavigationStack {
                         DebugLogVw()
